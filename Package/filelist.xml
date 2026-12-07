@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPackage
+    name="Better Singularity Reactor Automatic Control"
+    modversion="1.0.0">
+  <Dependency
+      identifier="homeandharbor"
+      names="Home &amp; Harbor Expansion"
+      steamappids="3714450"
+      isoptional="false"
+      order="Above" />
+  <PluginInfo file="%ModDir%/PluginInfo.xml" />
+</ContentPackage>

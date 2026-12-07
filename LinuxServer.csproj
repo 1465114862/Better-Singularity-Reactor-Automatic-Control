@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PlatformName>Linux</PlatformName>
+    <BuildTarget>Server</BuildTarget>
+    <AssemblyName>BetterSingularityReactorAutomaticControl.Server</AssemblyName>
+    <DefineConstants>$(DefineConstants);LINUX;SERVER</DefineConstants>
+  </PropertyGroup>
+  <Import Project="References.targets" />
+</Project>

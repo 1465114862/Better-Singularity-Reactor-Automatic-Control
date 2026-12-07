@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PlatformName>Mac</PlatformName>
+    <BuildTarget>Client</BuildTarget>
+    <AssemblyName>BetterSingularityReactorAutomaticControl.Client</AssemblyName>
+    <DefineConstants>$(DefineConstants);OSX;CLIENT</DefineConstants>
+  </PropertyGroup>
+  <Import Project="References.targets" />
+</Project>

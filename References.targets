@@ -1,0 +1,45 @@
+<Project>
+  <PropertyGroup>
+    <HomeAndHarborDir>$(BarotraumaDir)/DLC/Home &amp; Harbor/$(PlatformName)/net8.0</HomeAndHarborDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BarotraumaCore" Publicize="true">
+      <HintPath>$(BarotraumaDir)/BarotraumaCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="0Harmony">
+      <HintPath>$(BarotraumaDir)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Barotrauma"
+               Condition="'$(BuildTarget)' == 'Client'"
+               Publicize="true">
+      <HintPath>$(BarotraumaDir)/Barotrauma.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="DedicatedServer"
+               Condition="'$(BuildTarget)' == 'Server'"
+               Publicize="true">
+      <HintPath>$(BarotraumaDir)/DedicatedServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="HomeAndHarborClient"
+               Condition="'$(BuildTarget)' == 'Client'"
+               Publicize="true">
+      <HintPath>$(HomeAndHarborDir)/HomeAndHarborClient.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="HomeAndHarborServer"
+               Condition="'$(BuildTarget)' == 'Server'"
+               Publicize="true">
+      <HintPath>$(HomeAndHarborDir)/HomeAndHarborServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

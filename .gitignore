@@ -1,0 +1,9 @@
+artifacts/
+bin/
+obj/
+.dotnet/
+.nuget/
+UserBuildData.props
+*.user
+*.suo
+.vs/

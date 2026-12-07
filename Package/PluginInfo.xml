@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PluginInfos notsyncedinmultiplayer="false">
+  <MainAssemblyInfo
+      assemblypath="%ModDir%/DLLs/Windows/Client/BetterSingularityReactorAutomaticControl.Client.dll"
+      platforms="Windows"
+      targets="Client" />
+  <MainAssemblyInfo
+      assemblypath="%ModDir%/DLLs/Windows/Server/BetterSingularityReactorAutomaticControl.Server.dll"
+      platforms="Windows"
+      targets="Server" />
+  <MainAssemblyInfo
+      assemblypath="%ModDir%/DLLs/Linux/Client/BetterSingularityReactorAutomaticControl.Client.dll"
+      platforms="Linux"
+      targets="Client" />
+  <MainAssemblyInfo
+      assemblypath="%ModDir%/DLLs/Linux/Server/BetterSingularityReactorAutomaticControl.Server.dll"
+      platforms="Linux"
+      targets="Server" />
+  <MainAssemblyInfo
+      assemblypath="%ModDir%/DLLs/Mac/Client/BetterSingularityReactorAutomaticControl.Client.dll"
+      platforms="Mac"
+      targets="Client" />
+  <MainAssemblyInfo
+      assemblypath="%ModDir%/DLLs/Mac/Server/BetterSingularityReactorAutomaticControl.Server.dll"
+      platforms="Mac"
+      targets="Server" />
+</PluginInfos>

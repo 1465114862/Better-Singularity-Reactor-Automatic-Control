@@ -1,0 +1,75 @@
+<Project>
+  <Target Name="ValidateBarotraumaInputs" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(BarotraumaDir)' == ''"
+           Text="BarotraumaDir is not set. Pass /p:BarotraumaDir=&quot;path\to\Barotrauma&quot;." />
+    <Error Condition="!Exists('$(BarotraumaDir)/BarotraumaCore.dll')"
+           Text="BarotraumaDir does not contain BarotraumaCore.dll: $(BarotraumaDir)" />
+    <Error Condition="!Exists('$(HomeAndHarborDir)/HomeAndHarbor$(BuildTarget).dll')"
+           Text="Home &amp; Harbor $(PlatformName) $(BuildTarget) assembly was not found: $(HomeAndHarborDir)" />
+  </Target>
+
+  <Target Name="ReadBarotraumaVersion"
+          AfterTargets="ResolveReferences"
+          BeforeTargets="GenerateAssemblyInfo">
+    <ItemGroup>
+      <GameVersionReference Include="@(ReferencePath)"
+                            Condition="'$(BuildTarget)' == 'Client' and '%(ReferencePath.Filename)' == 'Barotrauma'" />
+      <GameVersionReference Include="@(ReferencePath)"
+                            Condition="'$(BuildTarget)' == 'Server' and '%(ReferencePath.Filename)' == 'DedicatedServer'" />
+    </ItemGroup>
+
+    <GetAssemblyIdentity AssemblyFiles="@(GameVersionReference)">
+      <Output TaskParameter="Assemblies" ItemName="BarotraumaAssemblyIdentity" />
+    </GetAssemblyIdentity>
+
+    <PropertyGroup>
+      <DetectedBarotraumaVersion>@(BarotraumaAssemblyIdentity->'%(Version)')</DetectedBarotraumaVersion>
+    </PropertyGroup>
+
+    <Message Importance="High"
+             Text="Building against Barotrauma $(DetectedBarotraumaVersion)" />
+
+    <ItemGroup>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>GameVersion</_Parameter1>
+        <_Parameter2>$(DetectedBarotraumaVersion)</_Parameter2>
+      </AssemblyAttribute>
+    </ItemGroup>
+  </Target>
+
+  <Target Name="CopyToModPackage" AfterTargets="Build">
+    <PropertyGroup>
+      <ModAssemblyDir>$(ModOutputDir)/DLLs/$(PlatformName)/$(BuildTarget)</ModAssemblyDir>
+    </PropertyGroup>
+
+    <MakeDir Directories="$(ModOutputDir);$(ModAssemblyDir)" />
+
+    <Copy SourceFiles="$(TargetPath)"
+          DestinationFolder="$(ModAssemblyDir)"
+          OverwriteReadOnlyFiles="true" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).deps.json"
+          DestinationFolder="$(ModAssemblyDir)"
+          Condition="Exists('$(TargetDir)$(TargetName).deps.json')"
+          OverwriteReadOnlyFiles="true" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb"
+          DestinationFolder="$(ModAssemblyDir)"
+          Condition="Exists('$(TargetDir)$(TargetName).pdb')"
+          OverwriteReadOnlyFiles="true" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)Package/filelist.xml;$(MSBuildThisFileDirectory)Package/PluginInfo.xml"
+          DestinationFolder="$(ModOutputDir)"
+          OverwriteReadOnlyFiles="true" />
+
+    <Copy SourceFiles="$(TargetPath)"
+          DestinationFolder="$(BarotraumaDir)/LocalMods/Better Singularity Reactor Automatic Control/DLLs/$(PlatformName)/$(BuildTarget)"
+          Condition="'$(DeployToGame)' == 'true' and '$(BarotraumaDir)' != ''"
+          OverwriteReadOnlyFiles="true" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).deps.json"
+          DestinationFolder="$(BarotraumaDir)/LocalMods/Better Singularity Reactor Automatic Control/DLLs/$(PlatformName)/$(BuildTarget)"
+          Condition="'$(DeployToGame)' == 'true' and '$(BarotraumaDir)' != '' and Exists('$(TargetDir)$(TargetName).deps.json')"
+          OverwriteReadOnlyFiles="true" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)Package/filelist.xml;$(MSBuildThisFileDirectory)Package/PluginInfo.xml"
+          DestinationFolder="$(BarotraumaDir)/LocalMods/Better Singularity Reactor Automatic Control"
+          Condition="'$(DeployToGame)' == 'true' and '$(BarotraumaDir)' != ''"
+          OverwriteReadOnlyFiles="true" />
+  </Target>
+</Project>
