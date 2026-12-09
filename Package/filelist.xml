@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ContentPackage
     name="Better Singularity Reactor Automatic Control"
-    modversion="1.0.0">
+    modversion="1.0.1">
   <Dependency
       identifier="homeandharbor"
       names="Home &amp; Harbor Expansion"

@@ -19,7 +19,7 @@
 
   <ItemGroup>
     <PackageReference Include="Barotrauma.ReferenceAssemblies.Libraries"
-                      Version="1.15.36.1" />
+                      Version="1.15.38.1" />
     <PackageReference Include="System.Collections.Immutable"
                       Version="9.0.0" />
     <PackageReference Include="System.Reflection.Metadata"

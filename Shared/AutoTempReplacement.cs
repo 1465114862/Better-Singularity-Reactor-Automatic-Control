@@ -5,24 +5,13 @@ using Microsoft.Xna.Framework;
 
 namespace BetterSingularityReactorAutomaticControl;
 
+/*
 internal sealed class AutoTempState
 {
-    // (49.25*16/2 + 1)*2
-    internal const int Length = 790;
-
-    internal int pointer = 0;
     //internal double NextContainmentErrorLogTime = 0.0;//for test
 
-    internal float[] AmplitudeAndOffset { get; } = CreateAmplitudeAndOffset();
-
-    private static float[] CreateAmplitudeAndOffset()
-    {
-        float[] data = new float[Length];
-        Array.Fill(data, -5.0f);
-        return data;
-    }
 }
-
+*/
 internal static class AutoTempReplacement
 {
     private const string StateKey = "BetterSingularityReactorAutomaticControl.AutoTempState";
@@ -33,6 +22,7 @@ internal static class AutoTempReplacement
     /// so the state is collectible together with the reactor. The table is also
     /// cleared explicitly when the plugin unloads.
     /// </summary>
+    /*
     internal static AutoTempState GetState(SingularityReactor reactor)
     {
         AutoTempState? state = reactor.GetExtraField<AutoTempState>(StateKey);
@@ -45,6 +35,7 @@ internal static class AutoTempReplacement
         reactor.SetExtraField(StateKey, state);
         return state;
     }
+    */
 
     /// <summary>
     /// Paste the body of your replacement UpdateAutoTemp method here.
@@ -57,15 +48,8 @@ internal static class AutoTempReplacement
         float deltaTime,
         Character? operatingCharacter)
     {
-        AutoTempState state = GetState(reactor);
-
-        // This is the same array on every call for this reactor instance.
-        float[] AmplitudeAndOffset = state.AmplitudeAndOffset;
-        int pointer = state.pointer;
-        int pointerNext = (pointer + 2) % AutoTempState.Length;
-        state.pointer = pointerNext;
-
         /* //for test
+        AutoTempState state = GetState(reactor);
         if (Timing.TotalTime >= state.NextContainmentErrorLogTime)
         {
             Plugin.DebugConsole.NewMessage(
@@ -80,12 +64,12 @@ internal static class AutoTempReplacement
 
         //almost at the instability threshold, reduce feeding rate and increase containment
         bool closeToEscapeThreshold = 
-            reactor.currentInstability > reactor.SingularityEscapeMinInstability / 100.0f * 0.95f ||
+            reactor.currentInstability > reactor.SingularityEscapeMinInstability / 100.0f  - 0.05f ||
             reactor.escapeContainmentTimer > reactor.EscapeContainmentDelay / 2.0f;
         if (closeToEscapeThreshold)
         {
-            reactor.TargetFeedingRate -= speed * 5 * deltaTime;
-            reactor.TargetContainmentRate += speed * 5 * deltaTime;
+            reactor.TargetFeedingRate -= speed * 10 * deltaTime;
+            reactor.TargetContainmentRate += speed * 10 * deltaTime;
         }
         else 
         {
@@ -108,18 +92,23 @@ internal static class AutoTempReplacement
             reactor.TargetContainmentRate = adjustValueWithoutOverShooting(reactor.TargetContainmentRate, 0.0f, speed * 5 * deltaTime);
         }
 
-        if (AmplitudeAndOffset[pointerNext]>-2.0f)
-        {
-            reactor.containmentFieldAmplitude = AmplitudeAndOffset[pointerNext];
-            reactor.containmentFieldOffset = AmplitudeAndOffset[pointerNext+1];
-        }
-        AmplitudeAndOffset[pointer]=reactor.containmentFieldTargetAmplitude;
-        AmplitudeAndOffset[pointer+1]=reactor.containmentFieldTargetOffset;
-        
 
 
+        const float ElectricalSkill100ContainmentFieldMatchError=0.1375f;
+
+
+        //higher level characters can also adjust the containment field
+        //"fake" how well the bots are playing the containment field minigame: the higher their skill, the smaller the error.
+        reactor.containmentFieldMatchError = ElectricalSkill100ContainmentFieldMatchError;
+        float targetAmplitude = reactor.containmentFieldTargetAmplitude;
+        float targetOffset = reactor.containmentFieldTargetOffset;
 #if CLIENT
-        reactor.containmentFieldUpdateGraphInterval = 0.25f;//fixed a synchronization bug
+        //match the target values at the center of the graph (where they're compared against), not the latest ones at the right edge
+        (targetAmplitude, targetOffset) = reactor.GetContainmentFieldTargetAtGraphCenter();
+#endif
+        reactor.containmentFieldAmplitude = targetAmplitude;
+        reactor.containmentFieldOffset = targetOffset;
+#if CLIENT
         if (reactor.ContainmentFieldAmplitudeScrollBar != null)
         {
             reactor.ContainmentFieldAmplitudeScrollBar.BarScrollValue = reactor.containmentFieldAmplitude;
