@@ -8,16 +8,3 @@ using System.Runtime.CompilerServices;
 #else
 [assembly: IgnoresAccessChecksTo("HomeAndHarborServer")]
 #endif
-
-namespace System.Runtime.CompilerServices;
-
-[AttributeUsage(AttributeTargets.Assembly, AllowMultiple = true)]
-internal sealed class IgnoresAccessChecksToAttribute : Attribute
-{
-    public IgnoresAccessChecksToAttribute(string assemblyName)
-    {
-        AssemblyName = assemblyName;
-    }
-
-    public string AssemblyName { get; }
-}

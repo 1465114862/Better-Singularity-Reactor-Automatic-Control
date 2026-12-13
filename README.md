@@ -26,7 +26,7 @@ the Mod from source yourself.
 - Internet access for the first NuGet restore.
 
 The build reads `Barotrauma.dll`, `DedicatedServer.dll`, `BarotraumaCore.dll`,
-and `0Harmony.dll` from the installed game, along with the matching platform's
+`0Harmony.dll`, and `MonoMod.Utils.dll` from the installed game, along with the matching platform's
 `HomeAndHarborClient/Server.dll`. It does not modify the original game files.
 
 ### Build the Mod package

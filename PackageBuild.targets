@@ -6,6 +6,8 @@
            Text="BarotraumaDir does not contain BarotraumaCore.dll: $(BarotraumaDir)" />
     <Error Condition="!Exists('$(HomeAndHarborDir)/HomeAndHarbor$(BuildTarget).dll')"
            Text="Home &amp; Harbor $(PlatformName) $(BuildTarget) assembly was not found: $(HomeAndHarborDir)" />
+    <Error Condition="!Exists('$(BarotraumaDir)/MonoMod.Utils.dll')"
+           Text="BarotraumaDir does not contain MonoMod.Utils.dll: $(BarotraumaDir)" />
   </Target>
 
   <Target Name="ReadBarotraumaVersion"

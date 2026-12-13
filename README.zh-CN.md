@@ -24,7 +24,7 @@
 - 首次构建需要联网还原 NuGet 依赖。
 
 构建会读取已安装游戏中的 `Barotrauma.dll`、`DedicatedServer.dll`、
-`BarotraumaCore.dll`、`0Harmony.dll`，以及对应平台的
+`BarotraumaCore.dll`、`0Harmony.dll`、`MonoMod.Utils.dll`，以及对应平台的
 `HomeAndHarborClient/Server.dll`。构建不会修改游戏原文件。
 
 ### 构建 Mod 包
